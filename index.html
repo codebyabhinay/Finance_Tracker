@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal Finance & Expense Tracker - responsive expense management app">
+  <title>FinanceFlow | Personal Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">₹</div>
+      <div>
+        <h1>FinanceFlow</h1>
+        <p>Personal Finance & Expense Tracker</p>
+      </div>
+    </div>
+    <button class="btn btn-primary" id="openExpenseBtn">+ Add Expense</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR MONEY, SIMPLIFIED</p>
+        <h2>Track every expense.<br><span>Understand your spending.</span></h2>
+        <p class="hero-copy">A clean, responsive finance dashboard for recording transactions, monitoring your balance, and understanding category-wise spending.</p>
+      </div>
+      <div class="month-box">
+        <label for="monthFilter">View month</label>
+        <input type="month" id="monthFilter">
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card balance">
+        <div class="stat-icon">₹</div>
+        <div><p>Current Balance</p><h3 id="balance">₹0.00</h3></div>
+      </article>
+      <article class="stat-card income">
+        <div class="stat-icon">↑</div>
+        <div><p>Total Income</p><h3 id="income">₹0.00</h3></div>
+      </article>
+      <article class="stat-card expense">
+        <div class="stat-icon">↓</div>
+        <div><p>Total Expenses</p><h3 id="expenses">₹0.00</h3></div>
+      </article>
+      <article class="stat-card count">
+        <div class="stat-icon">#</div>
+        <div><p>Transactions</p><h3 id="transactionCount">0</h3></div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">RECENT ACTIVITY</p>
+            <h3>Transactions</h3>
+          </div>
+          <button class="btn btn-secondary" id="clearAllBtn">Clear All</button>
+        </div>
+
+        <div class="toolbar">
+          <input id="searchInput" class="input" type="search" placeholder="Search transactions...">
+          <select id="categoryFilter" class="input">
+            <option value="all">All categories</option>
+            <option>Food</option><option>Transport</option><option>Shopping</option>
+            <option>Bills</option><option>Entertainment</option><option>Health</option>
+            <option>Education</option><option>Other</option>
+          </select>
+          <select id="typeFilter" class="input">
+            <option value="all">All types</option>
+            <option value="expense">Expenses</option>
+            <option value="income">Income</option>
+          </select>
+        </div>
+
+        <div id="transactionList" class="transaction-list"></div>
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon">◎</div>
+          <h4>No transactions found</h4>
+          <p>Add your first transaction or change the filters.</p>
+          <button class="btn btn-primary" id="emptyAddBtn">Add Transaction</button>
+        </div>
+      </article>
+
+      <aside class="panel summary-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">SPENDING</p><h3>By Category</h3></div>
+        </div>
+        <div id="categoryChart" class="category-chart"></div>
+        <div id="categoryLegend" class="legend"></div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="expenseModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div><p class="eyebrow">NEW RECORD</p><h3 id="modalTitle">Add Transaction</h3></div>
+        <button class="icon-btn" id="closeModalBtn" aria-label="Close">×</button>
+      </div>
+
+      <form id="expenseForm">
+        <input type="hidden" id="editingId">
+        <div class="form-row">
+          <label>Type
+            <select id="type" required>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </label>
+          <label>Amount
+            <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+          </label>
+        </div>
+        <label>Description
+          <input id="description" type="text" maxlength="60" placeholder="e.g. Grocery shopping" required>
+        </label>
+        <div class="form-row">
+          <label>Category
+            <select id="category" required>
+              <option>Food</option><option>Transport</option><option>Shopping</option>
+              <option>Bills</option><option>Entertainment</option><option>Health</option>
+              <option>Education</option><option>Other</option>
+            </select>
+          </label>
+          <label>Date
+            <input id="date" type="date" required>
+          </label>
+        </div>
+        <label>Notes <span class="optional">(optional)</span>
+          <textarea id="notes" maxlength="120" placeholder="Add a short note..."></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Save Transaction</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
